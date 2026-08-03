@@ -5,6 +5,7 @@ import useSWR from "swr"
 import { motion } from "framer-motion"
 import { useEffect, useRef, useState } from "react"
 import { useMagnet } from "@/hooks/use-magnet"
+import { AsciiImage } from "@/components/ascii-image"
 
 interface NowPlaying {
   isPlaying: boolean
@@ -163,46 +164,56 @@ export function About() {
       <h1 className="text-[1.8rem] md:text-[2.2rem] font-semibold tracking-[-0.035em] leading-[1.15] text-foreground text-balance">
         {heading}
       </h1>
-      <p className="mt-5 md:mt-6 text-base md:text-lg leading-[1.75] text-muted-foreground">
-        {"i'm jaedon, an engineering student at the "}
-        <MagneticLink href="https://uwaterloo.ca">
-          <Image
-            src="/logos/waterloo.jpg"
-            alt="University of Waterloo logo"
-            width={16}
-            height={16}
-            className="relative top-[2px] rounded-[3px] object-cover"
-          />
-          university of waterloo
-        </MagneticLink>
-        {". i just finished an internship at "}
-        <MagneticLink href="https://berkeleystreet.ai/">
-          <Image
-            src="/logos/berkeley-street-capital.jpg"
-            alt="Berkeley Street Capital logo"
-            width={16}
-            height={16}
-            className="relative top-[2px] rounded-[3px] object-cover"
-          />
-          berkeley street capital
-        </MagneticLink>
-        {" where i worked on crypto microstructure signal generation. this fall, i'll be joining "}
-        <MagneticLink href="https://shopify.com">
-          <Image
-            src="/logos/shopify.svg"
-            alt="Shopify logo"
-            width={16}
-            height={16}
-            className="relative top-[2px] rounded-[3px] object-cover"
-          />
-          shopify
-        </MagneticLink>
-        {" as a machine learning engineer intern."}
-      </p>
-      <p className="mt-4 text-base md:text-lg leading-[1.75] text-muted-foreground">
-        {"in my free time, i like to play basketball, ski, play the guitar, and listen to music; right now it's "}
-        <NowPlayingInline />
-      </p>
+      <div className="mt-5 md:mt-6 flex flex-col-reverse md:flex-row gap-5 md:gap-6 items-start">
+        <div className="min-w-0 flex-1">
+          <p className="text-base md:text-lg leading-[1.75] text-muted-foreground">
+            {"i'm jaedon, an engineering student at the "}
+            <MagneticLink href="https://uwaterloo.ca">
+              <Image
+                src="/logos/waterloo.jpg"
+                alt="University of Waterloo logo"
+                width={16}
+                height={16}
+                className="relative top-[2px] rounded-[3px] object-cover"
+              />
+              university of waterloo
+            </MagneticLink>
+            {". i just finished an internship at "}
+            <MagneticLink href="https://berkeleystreet.ai/">
+              <Image
+                src="/logos/berkeley-street-capital.jpg"
+                alt="Berkeley Street Capital logo"
+                width={16}
+                height={16}
+                className="relative top-[2px] rounded-[3px] object-cover"
+              />
+              berkeley street capital
+            </MagneticLink>
+            {" where i worked on crypto microstructure signal generation. this fall, i'll be joining "}
+            <MagneticLink href="https://shopify.com">
+              <Image
+                src="/logos/shopify.svg"
+                alt="Shopify logo"
+                width={16}
+                height={16}
+                className="relative top-[2px] rounded-[3px] object-cover"
+              />
+              shopify
+            </MagneticLink>
+            {" as a machine learning engineer intern."}
+          </p>
+          <p className="mt-4 text-base md:text-lg leading-[1.75] text-muted-foreground">
+            {"in my free time, i like to play basketball, ski, play the guitar, and listen to music; right now it's "}
+            <NowPlayingInline />
+          </p>
+        </div>
+        <AsciiImage
+          src="/IMG_9250.png"
+          alt="ASCII rendering of a portrait of jaedon"
+          cols={90}
+          className="mx-auto md:mx-0 w-55 md:w-42.5 shrink-0"
+        />
+      </div>
     </section>
   )
 }
