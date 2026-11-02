@@ -189,7 +189,7 @@ export function About() {
               />
               berkeley street capital
             </MagneticLink>
-            {" where i worked on crypto microstructure signal generation. this fall, i'll be joining "}
+            {" where i worked on crypto microstructure signal generation. right now, i'm at "}
             <MagneticLink href="https://shopify.com">
               <Image
                 src="/logos/shopify.svg"
@@ -200,7 +200,7 @@ export function About() {
               />
               shopify
             </MagneticLink>
-            {" as a machine learning engineer intern."}
+            {" working as a machine learning engineer intern."}
           </p>
           <p className="mt-4 text-base md:text-lg leading-[1.75] text-muted-foreground">
             {"in my free time, i like to play basketball, ski, play the guitar, and listen to music; right now it's "}

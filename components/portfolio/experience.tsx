@@ -17,7 +17,7 @@ const roles: Role[] = [
   {
     company: "Shopify",
     title: "Machine Learning Engineer Intern",
-    description: "Incoming for Fall 2026",
+    description: "Currently interning here",
     href: "https://shopify.com",
     period: "F26",
     logo: "/logos/shopify.svg",
