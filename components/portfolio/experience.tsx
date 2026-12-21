@@ -17,10 +17,11 @@ const roles: Role[] = [
   {
     company: "Shopify",
     title: "Machine Learning Engineer Intern",
-    description: "Currently interning here",
+    description: "ML for real-time ad bidding on Shop Campaigns",
     href: "https://shopify.com",
     period: "F26",
     logo: "/logos/shopify.svg",
+    stack: ["Python", "BigQuery", "XGBoost"],
   },
   {
     company: "Berkeley Street Capital",

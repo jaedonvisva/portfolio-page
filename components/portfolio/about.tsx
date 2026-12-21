@@ -179,17 +179,6 @@ export function About() {
               university of waterloo
             </MagneticLink>
             {". i just finished an internship at "}
-            <MagneticLink href="https://berkeleystreet.ai/">
-              <Image
-                src="/logos/berkeley-street-capital.jpg"
-                alt="Berkeley Street Capital logo"
-                width={16}
-                height={16}
-                className="relative top-[2px] rounded-[3px] object-cover"
-              />
-              berkeley street capital
-            </MagneticLink>
-            {" where i worked on crypto microstructure signal generation. right now, i'm at "}
             <MagneticLink href="https://shopify.com">
               <Image
                 src="/logos/shopify.svg"
@@ -200,7 +189,18 @@ export function About() {
               />
               shopify
             </MagneticLink>
-            {" working as a machine learning engineer intern."}
+            {" where i worked as a machine learning engineer intern on ads. before that, i was at "}
+            <MagneticLink href="https://berkeleystreet.ai/">
+              <Image
+                src="/logos/berkeley-street-capital.jpg"
+                alt="Berkeley Street Capital logo"
+                width={16}
+                height={16}
+                className="relative top-[2px] rounded-[3px] object-cover"
+              />
+              berkeley street capital
+            </MagneticLink>
+            {" working on crypto microstructure signal generation."}
           </p>
           <p className="mt-4 text-base md:text-lg leading-[1.75] text-muted-foreground">
             {"in my free time, i like to play basketball, ski, play the guitar, and listen to music; right now it's "}
