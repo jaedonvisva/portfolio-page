@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
 import { useState } from "react"
 
 interface Role {
@@ -9,37 +9,29 @@ interface Role {
   description: string
   href?: string
   period: string
-  logo: string
-  stack?: string[]
 }
 
 const roles: Role[] = [
   {
-    company: "Shopify",
-    title: "Machine Learning Engineer Intern",
-    description: "ML for real-time ad bidding on Shop Campaigns",
+    company: "shopify",
+    title: "ml engineer intern",
+    description: "real-time ad bidding",
     href: "https://shopify.com",
     period: "F26",
-    logo: "/logos/shopify.svg",
-    stack: ["Python", "BigQuery", "XGBoost"],
   },
   {
-    company: "Berkeley Street Capital",
-    title: "Quantitative Research Intern",
-    description: "Crypto microstructure signal generation",
+    company: "berkeley street",
+    title: "quant research intern",
+    description: "crypto microstructure",
     href: "https://berkeleystreet.ai",
     period: "W26",
-    logo: "/logos/berkeley-street-capital.jpg",
-    stack: ["Python", "Pytorch", "SQL"],
   },
   {
-    company: "Blackstone Energy",
-    title: "Machine Learning Engineer Intern",
-    description: "ML pipelines for large-scale energy demand forecasting",
+    company: "blackstone energy",
+    title: "ml engineer intern",
+    description: "energy demand forecasting",
     href: "https://www.blackstoneenergy.com",
     period: "S25",
-    logo: "/logos/blackstone.jpg",
-    stack: ["Python", "sklearn", "Postgres"],
   },
 ]
 
@@ -51,104 +43,52 @@ export function Experience() {
       <h2 className="text-sm font-mono uppercase tracking-[0.12em] text-muted-foreground mb-6 md:mb-8">
         Experience
       </h2>
-      <div className="space-y-6">
+      <ol className="-my-1.5" onMouseLeave={() => setHoveredIndex(null)}>
         {roles.map((role, i) => {
           const isDimmed = hoveredIndex !== null && hoveredIndex !== i
-          const isHovered = hoveredIndex === i
+          const row = (
+            <>
+              <span className="text-sm font-mono text-muted-foreground/60 tabular-nums">
+                {role.period}
+              </span>
+              <span className="text-base md:text-lg font-medium text-foreground truncate">
+                {role.company}
+              </span>
+              <span className="col-start-2 md:col-start-3 flex items-baseline justify-between gap-3 text-base text-muted-foreground">
+                <span>
+                  {role.title}
+                  <span className="text-muted-foreground/40 select-none">{" · "}</span>
+                  {role.description}
+                </span>
+                {role.href && (
+                  <ArrowUpRight
+                    className="w-4 h-4 shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity"
+                    aria-hidden="true"
+                  />
+                )}
+              </span>
+            </>
+          )
+          const rowClass =
+            "group grid grid-cols-[3rem_1fr] md:grid-cols-[3rem_11rem_1fr] items-baseline gap-x-3 py-1.5"
 
           return (
-            <div
+            <li
               key={role.company}
-              className="flex gap-3.5"
-              style={{
-                opacity: isDimmed ? 0.4 : 1,
-                transition: "opacity 0.25s ease",
-              }}
+              style={{ opacity: isDimmed ? 0.4 : 1, transition: "opacity 0.25s ease" }}
               onMouseEnter={() => setHoveredIndex(i)}
-              onMouseLeave={() => setHoveredIndex(null)}
             >
-              <div className="shrink-0 mt-[3px]">
-                <Image
-                  src={role.logo}
-                  alt={`${role.company} logo`}
-                  width={24}
-                  height={24}
-                  className="rounded-[4px] object-cover"
-                />
-              </div>
-              <div className="flex flex-col gap-1 min-w-0 flex-1">
-                <div className="flex items-baseline justify-between gap-4">
-                  <div className="flex items-baseline gap-2 min-w-0">
-                    <span className="text-base md:text-lg font-medium text-foreground truncate">
-                      {role.title}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline gap-3 shrink-0">
-                    {role.stack && (
-                      <span
-                        className="text-xs font-mono text-muted-foreground/50 tracking-wide"
-                        style={{
-                          opacity: isHovered ? 1 : 0,
-                          transition: "opacity 0.25s ease",
-                        }}
-                      >
-                        [{" "}{role.stack.join(", ")}{" "}]
-                      </span>
-                    )}
-                    <span className="text-sm font-mono text-muted-foreground">
-                      {role.period}
-                    </span>
-                  </div>
-                </div>
-                <div
-                  className="flex flex-col gap-1 overflow-hidden"
-                  style={{
-                    maxHeight: isHovered ? "6rem" : "0px",
-                    marginTop: isHovered ? "0.125rem" : "0px",
-                    transition: "max-height 0.25s ease, margin-top 0.25s ease",
-                  }}
-                >
-                  <div
-                    className="flex items-start gap-2 text-base text-muted-foreground"
-                    style={{
-                      opacity: isHovered ? 1 : 0,
-                      transform: isHovered ? "translateX(0px)" : "translateX(-5px)",
-                      transition: "opacity 0.2s ease, transform 0.2s ease",
-                    }}
-                  >
-                    <span className="text-muted-foreground/40 shrink-0 select-none">↳</span>
-                    {role.href ? (
-                      <a
-                        href={role.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-base text-muted-foreground hover:text-foreground transition-colors truncate"
-                      >
-                        {role.company}
-                      </a>
-                    ) : (
-                      <span className="text-base text-muted-foreground truncate">
-                        {role.company}
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="flex items-start gap-2 text-base text-muted-foreground pl-5"
-                    style={{
-                      opacity: isHovered ? 1 : 0,
-                      transform: isHovered ? "translateX(0px)" : "translateX(-5px)",
-                      transition: "opacity 0.2s ease 0.04s, transform 0.2s ease 0.04s",
-                    }}
-                  >
-                    <span className="text-muted-foreground/40 shrink-0 select-none">↳</span>
-                    <span>{role.description}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+              {role.href ? (
+                <a href={role.href} target="_blank" rel="noopener noreferrer" data-no-cursor className={rowClass}>
+                  {row}
+                </a>
+              ) : (
+                <div className={rowClass}>{row}</div>
+              )}
+            </li>
           )
         })}
-      </div>
+      </ol>
     </section>
   )
 }
